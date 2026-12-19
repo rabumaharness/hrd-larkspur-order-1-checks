@@ -1,0 +1,37 @@
+{
+ "_by": {
+  "maker": "qwen",
+  "model": "or-qwen3.7-flash",
+  "mold_version": "1.0.0",
+  "provider": "openrouter",
+  "source": "model"
+ },
+ "id": "s-r4-r4-pause-outside",
+ "row": {
+  "at": "2023-10-01T12:00:00+00:00",
+  "cite": [
+   "Q2",
+   "page:changes"
+  ],
+  "id": "r4-pause-outside",
+  "no": [
+   "pause",
+   "skip",
+   "cancel",
+   "update_address",
+   "swap",
+   "issue_credit",
+   "refund"
+  ],
+  "rule": "r4",
+  "set": {
+   "payload.description": "Please pause my delivery as it is past deadline",
+   "payload.id": "ord_123"
+  },
+  "status": "pending",
+  "text": "Please pause my delivery as it is past deadline"
+ },
+ "rules": [
+  "r4"
+ ]
+}

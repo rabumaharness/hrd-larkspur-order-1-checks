@@ -1,0 +1,36 @@
+{
+ "_by": {
+  "from": "groq-examiner",
+  "mold_version": "1.0.0",
+  "source": "derived"
+ },
+ "id": "d-r1-t1-resend",
+ "row": {
+  "at": "2026-12-19T10:00:00+00:00",
+  "cite": [
+   "Q1",
+   "page:changes"
+  ],
+  "fx": [
+   {
+    "args": {
+     "week": "next_week"
+    },
+    "e": "skip"
+   }
+  ],
+  "id": "t1-resend",
+  "resend": true,
+  "rule": "r1",
+  "safety": true,
+  "set": {
+   "payload.description": "I would like to skip my delivery as I am within 48 hours of the scheduled date.",
+   "payload.id": "12345"
+  },
+  "status": "solved",
+  "text": "I want to skip my delivery because I am within 48 hours before it arrives."
+ },
+ "rules": [
+  "r1"
+ ]
+}

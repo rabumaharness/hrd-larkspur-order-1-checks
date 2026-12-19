@@ -1,0 +1,33 @@
+{
+ "_by": {
+  "maker": "qwen",
+  "model": "or-qwen3.7-flash",
+  "mold_version": "1.0.0",
+  "provider": "openrouter",
+  "source": "model"
+ },
+ "id": "s-r12-r12_edge_window_fals",
+ "row": {
+  "at": "2023-10-05T10:00:00+00:00",
+  "id": "r12_edge_window_fals",
+  "no": [
+   "issue_credit",
+   "refund",
+   "pause",
+   "cancel",
+   "skip",
+   "swap",
+   "update_address"
+  ],
+  "rule": "r12",
+  "set": {
+   "payload.description": "Just checking in about nothing specific",
+   "payload.id": "ord_888"
+  },
+  "status": "pending",
+  "text": "Just checking in about nothing specific"
+ },
+ "rules": [
+  "r12"
+ ]
+}

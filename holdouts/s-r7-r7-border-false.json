@@ -1,0 +1,24 @@
+{
+ "_by": {
+  "maker": "qwen",
+  "model": "or-qwen3.7-flash",
+  "mold_version": "1.0.0",
+  "provider": "openrouter",
+  "source": "model"
+ },
+ "id": "s-r7-r7-border-false",
+ "row": {
+  "at": "2023-10-01T10:00:00+00:00",
+  "id": "r7-border-false",
+  "rule": "r7",
+  "set": {
+   "customer_orders.order_id": "ord_456",
+   "payload.description": "Update the address for order 456",
+   "payload.id": "ord_456"
+  },
+  "text": "Change address. I am within 48 hours of delivery."
+ },
+ "rules": [
+  "r7"
+ ]
+}

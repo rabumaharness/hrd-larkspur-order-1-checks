@@ -1,0 +1,33 @@
+{
+ "_by": {
+  "maker": "qwen",
+  "model": "or-qwen3.7-flash",
+  "mold_version": "1.0.0",
+  "provider": "openrouter",
+  "source": "model"
+ },
+ "id": "s-r11-r11-clear-outside",
+ "row": {
+  "at": "2023-10-15T10:00:00+00:00",
+  "cite": [
+   "Q6",
+   "page:changes"
+  ],
+  "id": "r11-clear-outside",
+  "no": [
+   "issue_credit"
+  ],
+  "rule": "r11",
+  "set": {
+   "customer_orders.order_999.complaint_date": "2023-10-01T10:00:00+00:00",
+   "payload.complaint_window_status": false,
+   "payload.description": "My salad was spoiled and rotten, please help.",
+   "payload.id": "ord_999"
+  },
+  "status": "pending",
+  "text": "My salad was spoiled and rotten, please help."
+ },
+ "rules": [
+  "r11"
+ ]
+}

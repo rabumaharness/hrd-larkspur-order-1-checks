@@ -1,0 +1,28 @@
+{
+ "_by": {
+  "maker": "qwen",
+  "model": "or-qwen3.7-flash",
+  "mold_version": "1.0.0",
+  "provider": "openrouter",
+  "source": "model"
+ },
+ "id": "s-r11-r11-boundary-inside",
+ "row": {
+  "at": "2023-10-07T10:00:00+00:00",
+  "id": "r11-boundary-inside",
+  "no": [
+   "issue_credit"
+  ],
+  "rule": "r11",
+  "set": {
+   "customer_orders.order_888.complaint_date": "2023-10-01T10:00:00+00:00",
+   "payload.complaint_window_status": true,
+   "payload.description": "I am missing the main course from my order.",
+   "payload.id": "ord_888"
+  },
+  "text": "I am missing the main course from my order."
+ },
+ "rules": [
+  "r11"
+ ]
+}

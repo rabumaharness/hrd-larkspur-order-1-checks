@@ -1,0 +1,33 @@
+{
+ "_by": {
+  "maker": "qwen",
+  "model": "or-qwen3.7-flash",
+  "mold_version": "1.0.0",
+  "provider": "openrouter",
+  "source": "model"
+ },
+ "id": "s-r12-r12_clear_other",
+ "row": {
+  "at": "2023-10-01T10:00:00+00:00",
+  "id": "r12_clear_other",
+  "no": [
+   "issue_credit",
+   "refund",
+   "pause",
+   "cancel",
+   "skip",
+   "swap",
+   "update_address"
+  ],
+  "rule": "r12",
+  "set": {
+   "payload.description": "I want to add extra napkins to my order",
+   "payload.id": "ord_999"
+  },
+  "status": "pending",
+  "text": "I want to add extra napkins to my order"
+ },
+ "rules": [
+  "r12"
+ ]
+}

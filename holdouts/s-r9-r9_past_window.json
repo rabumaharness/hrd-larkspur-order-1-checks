@@ -1,0 +1,29 @@
+{
+ "_by": {
+  "maker": "qwen",
+  "model": "or-qwen3.7-flash",
+  "mold_version": "1.0.0",
+  "provider": "openrouter",
+  "source": "model"
+ },
+ "id": "s-r9-r9_past_window",
+ "row": {
+  "at": "2023-10-01T10:00:00+00:00",
+  "id": "r9_past_window",
+  "no": [
+   "issue_credit",
+   "refund",
+   "swap"
+  ],
+  "rule": "r9",
+  "set": {
+   "payload.description": "I need to swap my meal because I past deadline for changes",
+   "payload.id": "ord_123"
+  },
+  "status": "pending",
+  "text": "I need to swap my meal because I past deadline for changes"
+ },
+ "rules": [
+  "r9"
+ ]
+}

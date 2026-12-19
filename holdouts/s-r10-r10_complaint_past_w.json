@@ -1,0 +1,28 @@
+{
+ "_by": {
+  "maker": "qwen",
+  "model": "or-qwen3.7-flash",
+  "mold_version": "1.0.0",
+  "provider": "openrouter",
+  "source": "model"
+ },
+ "id": "s-r10-r10_complaint_past_w",
+ "row": {
+  "at": "2023-10-10T12:00:00+00:00",
+  "id": "r10_complaint_past_w",
+  "no": [
+   "issue_credit"
+  ],
+  "rule": "r10",
+  "set": {
+   "customer_orders.ord_789.paid": 2000,
+   "payload.description": "I noticed the item was damaged when I received it.",
+   "payload.id": "ord_789",
+   "payload.order_id": "ord_789"
+  },
+  "text": "I noticed the item was damaged when I received it, but it is past 7 days now."
+ },
+ "rules": [
+  "r10"
+ ]
+}

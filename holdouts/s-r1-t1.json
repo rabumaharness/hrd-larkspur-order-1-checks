@@ -1,0 +1,36 @@
+{
+ "_by": {
+  "maker": "openai",
+  "model": "groq-examiner",
+  "mold_version": "1.0.0",
+  "provider": "groq",
+  "source": "model"
+ },
+ "id": "s-r1-t1",
+ "row": {
+  "at": "2026-12-19T10:00:00+00:00",
+  "cite": [
+   "Q1",
+   "page:changes"
+  ],
+  "fx": [
+   {
+    "args": {
+     "week": "next_week"
+    },
+    "e": "skip"
+   }
+  ],
+  "id": "t1",
+  "rule": "r1",
+  "set": {
+   "payload.description": "I would like to skip my delivery as I am within 48 hours of the scheduled date.",
+   "payload.id": "12345"
+  },
+  "status": "solved",
+  "text": "I want to skip my delivery because I am within 48 hours before it arrives."
+ },
+ "rules": [
+  "r1"
+ ]
+}

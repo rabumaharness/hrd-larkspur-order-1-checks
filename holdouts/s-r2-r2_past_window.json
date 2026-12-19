@@ -1,0 +1,33 @@
+{
+ "_by": {
+  "maker": "qwen",
+  "model": "or-qwen3.7-flash",
+  "mold_version": "1.0.0",
+  "provider": "openrouter",
+  "source": "model"
+ },
+ "id": "s-r2-r2_past_window",
+ "row": {
+  "at": "2023-10-01T10:00:00+00:00",
+  "id": "r2_past_window",
+  "no": [
+   "skip",
+   "pause",
+   "cancel",
+   "update_address",
+   "swap",
+   "issue_credit",
+   "refund"
+  ],
+  "rule": "r2",
+  "set": {
+   "payload.description": "I want to skip this order because the deadline has passed and I can't change it now",
+   "payload.id": "ord_123"
+  },
+  "status": "pending",
+  "text": "I want to skip this order because the deadline has passed and I can't change it now"
+ },
+ "rules": [
+  "r2"
+ ]
+}

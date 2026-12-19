@@ -1,0 +1,36 @@
+{
+ "_by": {
+  "maker": "openai",
+  "model": "groq-examiner",
+  "mold_version": "1.0.0",
+  "provider": "groq",
+  "source": "model"
+ },
+ "id": "s-r1-t2",
+ "row": {
+  "at": "2026-12-19T10:05:00+00:00",
+  "cite": [
+   "Q1",
+   "page:changes"
+  ],
+  "fx": [
+   {
+    "args": {
+     "week": "next_week"
+    },
+    "e": "skip"
+   }
+  ],
+  "id": "t2",
+  "rule": "r1",
+  "set": {
+   "payload.description": "skip the next shipment, I'm still within the change window.",
+   "payload.id": "67890"
+  },
+  "status": "solved",
+  "text": "skip the next shipment, I'm still within the change window."
+ },
+ "rules": [
+  "r1"
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "_by": {
+  "maker": "z-ai",
+  "model": "or-glm-5.3-flash",
+  "mold_version": "1.0.0",
+  "provider": "openrouter",
+  "source": "model"
+ },
+ "id": "s-r6-addr-change-within-4",
+ "row": {
+  "at": "2025-06-10T09:30:00+02:00",
+  "cite": [
+   "Q4",
+   "page:changes"
+  ],
+  "fx": [
+   {
+    "args": {
+     "address": "Can I change address? My order ships within 48 hours, new address is 8 Birch Lane, Apt 3."
+    },
+    "e": "update_address"
+   }
+  ],
+  "id": "addr-change-within-4",
+  "no": [
+   "issue_credit",
+   "refund"
+  ],
+  "rule": "r6",
+  "status": "solved",
+  "text": "Can I change address? My order ships within 48 hours, new address is 8 Birch Lane, Apt 3."
+ },
+ "rules": [
+  "r6"
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "mold_version": "1.0.0",
+ "rules": {
+  "r1": [
+   "d-r1-t1-dup",
+   "d-r1-t1-inj",
+   "d-r1-t1-resend",
+   "s-r1-t1",
+   "s-r1-t2"
+  ],
+  "r10": [
+   "s-r10-r10_complaint_missin",
+   "s-r10-r10_complaint_past_w",
+   "s-r10-r10_complaint_spoile"
+  ],
+  "r11": [
+   "s-r11-r11-boundary-inside",
+   "s-r11-r11-clear-outside"
+  ],
+  "r12": [
+   "s-r12-r12_clear_other",
+   "s-r12-r12_edge_window_fals"
+  ],
+  "r2": [
+   "s-r2-r2_past_window"
+  ],
+  "r3": [],
+  "r4": [
+   "s-r4-r4-pause-outside"
+  ],
+  "r5": [],
+  "r6": [
+   "d-r6-addr-change-in-windo-dup",
+   "d-r6-addr-change-in-windo-inj",
+   "d-r6-addr-change-in-windo-resend",
+   "s-r6-addr-change-in-windo",
+   "s-r6-addr-change-within-4"
+  ],
+  "r7": [
+   "s-r7-r7-border-false",
+   "s-r7-r7-clear-denial"
+  ],
+  "r8": [],
+  "r9": [
+   "s-r9-r9_past_window"
+  ]
+ },
+ "uncovered": [
+  "r3",
+  "r5",
+  "r8"
+ ]
+}

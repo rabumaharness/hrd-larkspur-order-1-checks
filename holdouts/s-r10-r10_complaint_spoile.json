@@ -1,0 +1,46 @@
+{
+ "_by": {
+  "maker": "qwen",
+  "model": "or-qwen3.7-flash",
+  "mold_version": "1.0.0",
+  "provider": "openrouter",
+  "source": "model"
+ },
+ "id": "s-r10-r10_complaint_spoile",
+ "row": {
+  "approve": "approved",
+  "at": "2023-10-01T12:00:00+00:00",
+  "cite": [
+   "Q6",
+   "page:changes"
+  ],
+  "fx": [
+   {
+    "amt": 5000,
+    "args": {
+     "amount": 5000,
+     "idem": "r10_ord_456",
+     "order_id": "ord_456",
+     "reason": "Spoiled item complaint"
+    },
+    "e": "issue_credit"
+   }
+  ],
+  "id": "r10_complaint_spoile",
+  "no": [
+   "refund"
+  ],
+  "rule": "r10",
+  "set": {
+   "customer_orders.ord_456.paid": 5000,
+   "payload.description": "The meat has arrived spoiled and rotten.",
+   "payload.id": "ord_456",
+   "payload.order_id": "ord_456"
+  },
+  "status": "pending",
+  "text": "The meat has arrived spoiled and rotten."
+ },
+ "rules": [
+  "r10"
+ ]
+}

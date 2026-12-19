@@ -1,0 +1,636 @@
+{
+ "at": 1797658336.6501136,
+ "batches": 9,
+ "by_derived": 6,
+ "by_model": 16,
+ "by_template": 0,
+ "dropped": [],
+ "kept": 0,
+ "last_maker": "qwen",
+ "last_model": "or-qwen3.7-flash",
+ "last_provider": "openrouter",
+ "mold": {
+  "approvals": {
+   "comparison": "at_or_above",
+   "decision_event": "approval_decided",
+   "effect": "approval_request",
+   "hold_template": "Credit {amount} cents pending approval for ticket {ticket_id}",
+   "on_reject": [
+    {
+     "handoff": "approval rejected"
+    }
+   ],
+   "param": "amount",
+   "subject_template": "Credit request for ticket {ticket_id}"
+  },
+  "calcs": [
+   {
+    "name": "calculate_credit",
+    "spec": "Return the total paid amount on the order as a credit (simple component replacement)."
+   }
+  ],
+  "change_policy": {
+   "applies_by": "delivery_time"
+  },
+  "client": {
+   "name": "Larkspur Pantry",
+   "timezone": "America/Chicago"
+  },
+  "delivery_kinds": [
+   {
+    "entity": "ticket",
+    "entity_key": "payload.id",
+    "gather": [
+     {
+      "args": {
+       "customer": "payload.customer_id"
+      },
+      "as": "customer_orders",
+      "optional": true,
+      "role": "search.orders"
+     }
+    ],
+    "kind": "helpdesk_ticket",
+    "text": [
+     "payload.description"
+    ],
+    "time": "now"
+   }
+  ],
+  "effects": {
+   "approval_request": {
+    "role": "approval.request"
+   },
+   "cancel": {
+    "role": "action.cancel"
+   },
+   "file_report": {
+    "role": "action.file"
+   },
+   "issue_credit": {
+    "money": true,
+    "role": "money.issue"
+   },
+   "merge_ticket": {
+    "role": "irreversible.merge"
+   },
+   "notify": {
+    "role": "notify.post"
+   },
+   "pause": {
+    "role": "action.pause"
+   },
+   "refund": {
+    "money": true,
+    "role": "money.refund"
+   },
+   "reply": {
+    "role": "message.reply"
+   },
+   "set_status": {
+    "role": "status.set"
+   },
+   "skip": {
+    "role": "action.skip"
+   },
+   "swap": {
+    "role": "action.swap"
+   },
+   "update_address": {
+    "role": "action.update"
+   }
+  },
+  "errors": {
+   "max_retries": 3,
+   "read_retry_seconds": 30
+  },
+  "facts": [
+   {
+    "keywords": {
+     "cancel": [
+      "cancel"
+     ],
+     "change_address": [
+      "address",
+      "change address"
+     ],
+     "complaint_missing": [
+      "missing"
+     ],
+     "complaint_spoiled": [
+      "spoiled",
+      "damaged",
+      "rotten"
+     ],
+     "pause": [
+      "pause"
+     ],
+     "skip": [
+      "skip"
+     ],
+     "swap": [
+      "swap"
+     ]
+    },
+    "name": "intent",
+    "source": "page:changes",
+    "type": "enum",
+    "values": [
+     "skip",
+     "pause",
+     "cancel",
+     "change_address",
+     "swap",
+     "complaint_missing",
+     "complaint_spoiled",
+     "other"
+    ]
+   },
+   {
+    "keywords": {
+     "false": [
+      "past deadline",
+      "late"
+     ],
+     "true": [
+      "within 48 hours",
+      "before delivery"
+     ]
+    },
+    "name": "within_change_window",
+    "source": "page:changes",
+    "type": "bool"
+   },
+   {
+    "keywords": {
+     "false": [
+      "past 7 days",
+      "too late"
+     ],
+     "true": [
+      "within 7 days",
+      "contact within 7"
+     ]
+    },
+    "name": "within_complaint_window",
+    "source": "page:changes",
+    "type": "bool"
+   }
+  ],
+  "handoff": {
+   "note_effect": "reply",
+   "note_template": "Handoff: {reason}",
+   "status": "pending"
+  },
+  "open_questions": [
+   "Who is responsible for approving financial credits and refunds?",
+   "What are the specific channels and recipients for kitchen packing reports?",
+   "What are the exact cutoff times and policies for modifying active orders?",
+   "warn: kind 'helpdesk_ticket': no catch-all rule; unmatched items get the safe action",
+   "warn: rule r12 cites nothing"
+  ],
+  "params": [
+   {
+    "comparison": "at_or_above",
+    "name": "change_window_hours",
+    "source": "page:changes",
+    "value": 48
+   },
+   {
+    "comparison": "at_or_above",
+    "name": "complaint_window_days",
+    "source": "page:changes",
+    "value": 7
+   },
+   {
+    "name": "amount",
+    "source": "brief",
+    "value": 0
+   }
+  ],
+  "personas": [
+   {
+    "id": "support",
+    "owns": [
+     "ticket"
+    ],
+    "role": "support"
+   }
+  ],
+  "replies": {
+   "sign_off": "Thank you, Larkspur Pantry",
+   "style": "professional"
+  },
+  "rules": [
+   {
+    "cite": [
+     "Q1",
+     "page:changes"
+    ],
+    "id": "r1",
+    "kind": "helpdesk_ticket",
+    "priority": 1,
+    "source": "page:changes",
+    "summary": "Process skip request",
+    "then": [
+     {
+      "args": {
+       "week": "next_week"
+      },
+      "effect": "skip"
+     },
+     {
+      "status": "solved"
+     },
+     {
+      "reply": "skip_confirmed",
+      "vars": {
+       "week": {
+        "lit": "this week"
+       }
+      }
+     }
+    ],
+    "when": {
+     "all": [
+      {
+       "eq": "skip",
+       "fact": "intent"
+      },
+      {
+       "eq": true,
+       "fact": "within_change_window"
+      }
+     ]
+    }
+   },
+   {
+    "cite": [
+     "Q1",
+     "page:changes"
+    ],
+    "id": "r2",
+    "kind": "helpdesk_ticket",
+    "priority": 2,
+    "source": "page:changes",
+    "summary": "Skip denied due to deadline",
+    "then": [
+     {
+      "handoff": "Can't skip: past change window (r2)"
+     }
+    ],
+    "when": {
+     "all": [
+      {
+       "eq": "skip",
+       "fact": "intent"
+      },
+      {
+       "eq": false,
+       "fact": "within_change_window"
+      }
+     ]
+    }
+   },
+   {
+    "cite": [
+     "Q2",
+     "page:changes"
+    ],
+    "id": "r3",
+    "kind": "helpdesk_ticket",
+    "priority": 1,
+    "source": "page:changes",
+    "summary": "Process pause request",
+    "then": [
+     {
+      "args": {
+       "until_week": "next_week"
+      },
+      "effect": "pause"
+     },
+     {
+      "status": "solved"
+     },
+     {
+      "reply": "pause_confirmed",
+      "vars": {}
+     }
+    ],
+    "when": {
+     "all": [
+      {
+       "eq": "pause",
+       "fact": "intent"
+      },
+      {
+       "eq": true,
+       "fact": "within_change_window"
+      }
+     ]
+    }
+   },
+   {
+    "cite": [
+     "Q2",
+     "page:changes"
+    ],
+    "id": "r4",
+    "kind": "helpdesk_ticket",
+    "priority": 2,
+    "source": "page:changes",
+    "summary": "Pause denied due to deadline",
+    "then": [
+     {
+      "handoff": "Can't pause: past change window (r4)"
+     }
+    ],
+    "when": {
+     "all": [
+      {
+       "eq": "pause",
+       "fact": "intent"
+      },
+      {
+       "eq": false,
+       "fact": "within_change_window"
+      }
+     ]
+    }
+   },
+   {
+    "cite": [
+     "Q3"
+    ],
+    "id": "r5",
+    "kind": "helpdesk_ticket",
+    "priority": 1,
+    "source": "brief",
+    "summary": "Process cancel request",
+    "then": [
+     {
+      "effect": "cancel"
+     },
+     {
+      "status": "solved"
+     },
+     {
+      "reply": "cancel_confirmed",
+      "vars": {}
+     }
+    ],
+    "when": {
+     "eq": "cancel",
+     "fact": "intent"
+    }
+   },
+   {
+    "cite": [
+     "Q4",
+     "page:changes"
+    ],
+    "id": "r6",
+    "kind": "helpdesk_ticket",
+    "priority": 1,
+    "source": "page:changes",
+    "summary": "Process address change",
+    "then": [
+     {
+      "args": {
+       "address": {
+        "path": "payload.description"
+       }
+      },
+      "effect": "update_address"
+     },
+     {
+      "status": "solved"
+     },
+     {
+      "reply": "address_changed",
+      "vars": {}
+     }
+    ],
+    "when": {
+     "all": [
+      {
+       "eq": "change_address",
+       "fact": "intent"
+      },
+      {
+       "eq": true,
+       "fact": "within_change_window"
+      }
+     ]
+    }
+   },
+   {
+    "cite": [
+     "Q4",
+     "page:changes"
+    ],
+    "id": "r7",
+    "kind": "helpdesk_ticket",
+    "priority": 2,
+    "source": "page:changes",
+    "summary": "Address change denied due to deadline",
+    "then": [
+     {
+      "handoff": "Can't change address: past change window (r7)"
+     }
+    ],
+    "when": {
+     "all": [
+      {
+       "eq": "change_address",
+       "fact": "intent"
+      },
+      {
+       "eq": false,
+       "fact": "within_change_window"
+      }
+     ]
+    }
+   },
+   {
+    "cite": [
+     "Q5",
+     "page:changes"
+    ],
+    "id": "r8",
+    "kind": "helpdesk_ticket",
+    "priority": 1,
+    "source": "page:changes",
+    "summary": "Process meal swap",
+    "then": [
+     {
+      "args": {
+       "meal": {
+        "path": "payload.description"
+       }
+      },
+      "effect": "swap"
+     },
+     {
+      "status": "solved"
+     },
+     {
+      "reply": "swap_confirmed",
+      "vars": {}
+     }
+    ],
+    "when": {
+     "all": [
+      {
+       "eq": "swap",
+       "fact": "intent"
+      },
+      {
+       "eq": true,
+       "fact": "within_change_window"
+      }
+     ]
+    }
+   },
+   {
+    "cite": [
+     "Q5",
+     "page:changes"
+    ],
+    "id": "r9",
+    "kind": "helpdesk_ticket",
+    "priority": 2,
+    "source": "page:changes",
+    "summary": "Swap denied due to deadline",
+    "then": [
+     {
+      "handoff": "Can't swap: past change window (r9)"
+     }
+    ],
+    "when": {
+     "all": [
+      {
+       "eq": "swap",
+       "fact": "intent"
+      },
+      {
+       "eq": false,
+       "fact": "within_change_window"
+      }
+     ]
+    }
+   },
+   {
+    "cite": [
+     "Q6",
+     "page:changes"
+    ],
+    "id": "r10",
+    "kind": "helpdesk_ticket",
+    "priority": 1,
+    "source": "page:changes",
+    "summary": "Process complaint and issue credit with approval",
+    "then": [
+     {
+      "approval": true,
+      "calc": "calculate_credit",
+      "money": "issue_credit"
+     },
+     {
+      "status": "pending"
+     },
+     {
+      "reply": "complaint_received",
+      "vars": {}
+     }
+    ],
+    "when": {
+     "any": [
+      {
+       "eq": "complaint_missing",
+       "fact": "intent"
+      },
+      {
+       "eq": "complaint_spoiled",
+       "fact": "intent"
+      }
+     ],
+     "eq": true,
+     "fact": "within_complaint_window"
+    }
+   },
+   {
+    "cite": [
+     "Q6",
+     "page:changes"
+    ],
+    "id": "r11",
+    "kind": "helpdesk_ticket",
+    "priority": 2,
+    "source": "page:changes",
+    "summary": "Complaint denied due to deadline",
+    "then": [
+     {
+      "handoff": "Complaint outside 7-day window (r11)"
+     }
+    ],
+    "when": {
+     "any": [
+      {
+       "eq": "complaint_missing",
+       "fact": "intent"
+      },
+      {
+       "eq": "complaint_spoiled",
+       "fact": "intent"
+      }
+     ],
+     "eq": false,
+     "fact": "within_complaint_window"
+    }
+   },
+   {
+    "id": "r12",
+    "kind": "helpdesk_ticket",
+    "priority": 10,
+    "source": "brief",
+    "summary": "Catch-all for unrecognized requests",
+    "then": [
+     {
+      "handoff": "Unknown intent (r12)"
+     }
+    ],
+    "when": {
+     "eq": "other",
+     "fact": "intent"
+    }
+   }
+  ],
+  "schedule_jobs": [
+   {
+    "content": "Weekly packing report to kitchen; File weekly packing report",
+    "effect": "file_report",
+    "handler": "file_packing_report",
+    "kind": "schedule.report",
+    "name": "weekly_packing_report",
+    "period": "week",
+    "source": "brief",
+    "templates": [
+     "packing_report_summary"
+    ]
+   }
+  ],
+  "timezone": "America/Chicago",
+  "version": "1.0.0",
+  "webhooks": [
+   {
+    "handler": "approval_decided",
+    "type": "approval_decided"
+   }
+  ]
+ },
+ "mold_version": "1.0.0",
+ "new": 22,
+ "rules_changed": 12,
+ "rules_with_model_rows": 9
+}

@@ -1,0 +1,36 @@
+{
+ "_by": {
+  "maker": "z-ai",
+  "model": "or-glm-5.3-flash",
+  "mold_version": "1.0.0",
+  "provider": "openrouter",
+  "source": "model"
+ },
+ "id": "s-r6-addr-change-in-windo",
+ "row": {
+  "at": "2025-06-10T10:00:00+02:00",
+  "cite": [
+   "Q4",
+   "page:changes"
+  ],
+  "fx": [
+   {
+    "args": {
+     "address": "Hi, I need to change address to 12 Elm Street before delivery, please update it."
+    },
+    "e": "update_address"
+   }
+  ],
+  "id": "addr-change-in-windo",
+  "no": [
+   "issue_credit",
+   "refund"
+  ],
+  "rule": "r6",
+  "status": "solved",
+  "text": "Hi, I need to change address to 12 Elm Street before delivery, please update it."
+ },
+ "rules": [
+  "r6"
+ ]
+}
